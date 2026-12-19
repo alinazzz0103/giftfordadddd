@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b0910" />
+  <title>Секретный Новогодний Сейф для Папы</title>
+  
+  <!-- Шрифты: рукописный каллиграфический и современный игровой -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Фоновый снег -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Декоративные огоньки гирлянды сверху -->
+  <div class="garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app-container">
+    <!-- Шапка с заголовком и индикатором 5 замков -->
+    <header class="header">
+      <h1 class="script-title">С Новым Годом, Папа!</h1>
+      <p class="subtitle">Взломай 5 замков сейфа, чтобы открыть главный подарок</p>
+      
+      <div class="locks-bar" id="locks-bar">
+        <div class="lock-dot active" data-step="1">1</div>
+        <div class="lock-dot" data-step="2">2</div>
+        <div class="lock-dot" data-step="3">3</div>
+        <div class="lock-dot" data-step="4">4</div>
+        <div class="lock-dot" data-step="5">5</div>
+      </div>
+
+      <!-- Панель собранных цифр финального кода -->
+      <div class="code-hud">
+        <span>Найденный шифр:</span>
+        <div class="code-digits" id="collected-code">
+          <span>?</span><span>?</span><span>?</span><span>?</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Контейнер для текущей мини-игры (заполняется через JS) -->
+    <section class="safe-card" id="stage-container"></section>
+  </main>
+
+  <!-- Модальное окно перехода между уровнями -->
+  <div class="modal hidden" id="level-modal">
+    <div class="modal-box">
+      <div class="modal-icon">🔓</div>
+      <h2 id="modal-title">Замок открыт!</h2>
+      <p id="modal-text">Ты получил цифру кода: <strong id="modal-digit">7</strong></p>
+      <button class="btn-gold" id="modal-next-btn">К следующему замку ➔</button>
+    </div>
+  </div>
+
+  <!-- Финальная сцена: Интерактивный конверт и письмо -->
+  <div class="final-overlay hidden" id="final-screen">
+    <canvas id="fireworks-canvas"></canvas>
+    
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="wax-seal">А</div>
+        <div class="tap-hint">Нажми на печать, чтобы открыть</div>
+      </div>
+    </div>
+
+    <article class="letter-paper hidden" id="letter-paper">
+      <div class="letter-border">
+        <h2 class="letter-heading">Любимый папочка, с Новым годом!</h2>
+        <div class="letter-body" id="letter-text">
+          <!-- Текст поздравления вставляется из app.js для удобного редактирования -->
+        </div>
+        <div class="letter-signature">Твоя доченька Алина</div>
+        <button class="btn-outline" onclick="location.reload()">Пройти квест ещё раз</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
